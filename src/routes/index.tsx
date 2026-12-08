@@ -388,11 +388,11 @@ function Index() {
         </div>
 
         {/* SCHEDE GRATUITE */}
-        <div className="mx-auto mt-8 max-w-site-content site-inset">
+        <div className="mx-auto mt-8 max-w-6xl site-inset">
           <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-card via-card to-card/40 shadow-[var(--shadow-card)]">
             <div className="absolute inset-x-0 top-0 h-1 bar-brand" />
-            <div className="grid gap-0 lg:grid-cols-2">
-              <div className="relative min-h-[200px] overflow-hidden lg:min-h-full">
+            <div className="grid gap-0 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+              <div className="relative min-h-[200px] overflow-hidden md:min-h-full">
                 <img
                   src={schedeImg}
                   alt="Istruttore che mostra una scheda di allenamento personalizzata al cliente"
@@ -401,48 +401,48 @@ function Index() {
                   width={1280}
                   height={1280}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent lg:bg-gradient-to-r" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent md:bg-gradient-to-r" />
                 <div className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-brand-red/50 bg-background/70 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-brand-red backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
                   100% Gratuite
                 </div>
               </div>
-              <div className="p-6 md:p-8">
+              <div className="min-w-0 p-5 md:p-6">
                 <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
                   <FileText className="h-4 w-4" /> Schede di allenamento
                 </div>
-                <h3 className="mt-5 font-display text-3xl leading-none md:text-4xl">
+                <h3 className="mt-3 font-display text-3xl leading-none md:text-4xl">
                   Sempre <span className="text-brand-red font-bold">gratuite</span>,
-                  <br />su misura per te.
+                  {" "}su misura per te.
                 </h3>
-                <p className="mt-5 text-base text-muted-foreground md:text-lg">
+                <p className="mt-3 text-sm text-muted-foreground md:text-base">
                   Da noi la scheda è <strong className="text-foreground">sempre inclusa</strong>:
                   nessun costo aggiuntivo, nessun pacchetto da acquistare. Scegli il formato
                   che preferisci.
                 </p>
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="group rounded-xl border border-border/60 bg-background/40 p-5 transition-all hover:-translate-y-1 hover:border-brand-red/50">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div className="border-t border-border/60 pt-3">
+                    <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
                       <Smartphone className="h-5 w-5" />
                     </div>
-                    <div className="mt-4 font-display text-2xl tracking-wider">Via App</div>
+                    <div className="mt-2 font-display text-2xl tracking-wider">Via App</div>
                     <p className="mt-2 text-sm text-muted-foreground">
                       Scheda digitale sempre con te sullo smartphone, con esercizi, serie
                       e note dell'istruttore.
                     </p>
                   </div>
-                  <div className="group rounded-xl border border-border/60 bg-background/40 p-5 transition-all hover:-translate-y-1 hover:border-brand-red/50">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                  <div className="border-t border-border/60 pt-3">
+                    <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
                       <FileText className="h-5 w-5" />
                     </div>
-                    <div className="mt-4 font-display text-2xl tracking-wider">Cartacea</div>
+                    <div className="mt-2 font-display text-2xl tracking-wider">Cartacea</div>
                     <p className="mt-2 text-sm text-muted-foreground">
                       Scheda cartacea personalizzata, stampata su misura per te. Semplice
                       e sempre a portata di mano.
                     </p>
                   </div>
                 </div>
-                <div className="mt-6 flex items-start gap-3 rounded-xl border border-border/50 bg-background/30 p-4 text-sm text-muted-foreground">
+                <div className="mt-4 flex items-start gap-3 border-t border-border/50 pt-3 text-sm text-muted-foreground">
                   <Users className="mt-0.5 h-4 w-4 flex-none text-brand-red" />
                   <span>
                     I nostri istruttori sono <strong className="text-foreground">sempre presenti in sala</strong>{" "}
@@ -593,13 +593,13 @@ function Index() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {reviews.slice(0, 8).map((r, idx) => (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {reviews.slice(0, 6).map((r, idx) => (
               <Reveal
                 as="article"
                 key={r.name}
                 variant="zoom"
-                delay={(idx % 4) * 70}
+                delay={(idx % 3) * 70}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-card to-card/40 p-5 hover:-translate-y-1 hover:border-brand-red hover:shadow-[0_20px_50px_-20px_oklch(0.62_0.22_25/0.4)]"
               >
 

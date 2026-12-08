@@ -1,4 +1,6 @@
 # Attività
+- [x] Estendere la prima foto e i divisori a tutta larghezza mantenendo i margini dei contenuti.
+- [x] Rendere le schede di allenamento più larghe e meno alte e mostrare sei recensioni su due file da tre.
 - [x] Aumentare i margini interni prendendo spunto da FitExtra e verificare la pagina su computer e telefono.
 - [x] Evidenziare l’apertura nel 1984 e i 42 anni nei punti di forza e nell’elenco dei vantaggi.
 - [x] Rimuovere il riquadro «Guarda i nostri Reel su Instagram» mantenendo il collegamento al profilo.
