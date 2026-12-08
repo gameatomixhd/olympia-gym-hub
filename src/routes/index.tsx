@@ -11,14 +11,14 @@ const galSala2 = { url: panoramaImg };
 const galManubri = { url: manubriImg };
 const galCardio = { url: cardioImg };
 const galMacchinari = { url: macchinariImg };
-import { MapPin, Phone, Clock, Dumbbell, Menu, X, Smartphone, FileText, Users, Wind, Building2, Ruler, Star, Quote, Camera, ArrowRightLeft } from "lucide-react";
+import { MapPin, Phone, Clock, Dumbbell, Menu, X, Smartphone, FileText, Users, Wind, Building2, Ruler, Star, Quote, Camera, ArrowRightLeft, Award } from "lucide-react";
 import { SatispayIcon } from "@/components/SatispayIcon";
 import { useState } from "react";
 import { Reveal, useParallax } from "@/components/Reveal";
 import { InstagramSection, InstagramIcon, INSTAGRAM_URL } from "@/components/InstagramSection";
 import { PromoBenefits } from "@/components/PromoBenefits";
 import { Button } from "@/components/ui/button";
-import { membershipTransferPolicy } from "@/lib/membership-benefits";
+import { gymHistory, membershipTransferPolicy } from "@/lib/membership-benefits";
 
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -139,14 +139,14 @@ function Index() {
     <div className="mx-auto min-h-screen w-full max-w-site overflow-x-clip bg-background text-foreground">
       {/* NAV */}
       <header className="fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-site border-b border-border/50 bg-background/95 backdrop-blur-xl" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-        <div className="mx-auto flex h-20 max-w-site items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-20 max-w-site-content items-center justify-between gap-4 site-inset">
           <a href="#top" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-3" aria-label="Centro Fitness Olympia, inizio pagina">
             <img src={logoAsset.url} alt="Logo Centro Fitness Olympia" className="h-12 w-12 shrink-0 rounded-full" />
             <span className="font-display whitespace-nowrap text-xl leading-none text-foreground sm:text-3xl">
               Centro Fitness OLYMPIA
             </span>
           </a>
-          <div className="hidden min-w-0 items-center gap-3 text-xs text-muted-foreground lg:flex">
+          <div className="hidden min-w-0 items-center gap-3 text-xs text-muted-foreground xl:flex">
             <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-red" />
             <div>
               <p className="font-semibold text-foreground">{GYM.address}</p>
@@ -178,7 +178,7 @@ function Index() {
           </div>
         </div>
         <nav aria-label="Menu principale" className="hidden border-t border-border/50 md:block">
-          <div className="mx-auto flex h-11 max-w-site items-center justify-between gap-1 px-6">
+          <div className="mx-auto flex h-11 max-w-site-content items-center justify-between gap-1 site-inset">
             {nav.map((n) => (
               <Button key={n.href} asChild variant="ghost" size="sm" className="px-3 text-xs font-semibold uppercase text-muted-foreground hover:text-foreground">
                 <a href={n.href}>{n.label}</a>
@@ -188,7 +188,7 @@ function Index() {
         </nav>
         {open && (
           <nav id="mobile-navigation" aria-label="Menu principale" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border/50 bg-background md:hidden">
-            <div className="mx-auto grid max-w-site grid-cols-2 gap-2 px-4 py-4 sm:px-6">
+            <div className="mx-auto grid max-w-site-content grid-cols-2 gap-2 site-inset py-4">
               {nav.map((n) => (
                 <Button key={n.href} asChild variant="ghost" className="h-11 justify-start px-3 text-xs font-semibold uppercase text-foreground">
                 <a
@@ -231,12 +231,12 @@ function Index() {
 
         
 
-        <div className="relative mx-auto grid max-w-site gap-5 px-6 pt-28 pb-12 md:pt-40 md:pb-16 text-brand-white">
+        <div className="relative mx-auto grid max-w-site-content gap-5 site-inset pt-28 pb-12 md:pt-40 md:pb-16 text-brand-white">
           <Reveal delay={0} className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-white/70">
             <MapPin className="h-4 w-4 text-brand-red" /> Siracusa, Via Francesco Accolla 36
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="max-w-5xl text-5xl leading-none md:text-7xl lg:text-8xl">
+            <h1 className="max-w-5xl text-5xl leading-none md:text-6xl lg:text-7xl">
               <span className="block text-brand-white">Allenati</span>
               <span className="block text-brand-red font-bold">Supera i tuoi limiti</span>
             </h1>
@@ -270,14 +270,14 @@ function Index() {
 
       {/* PROMO */}
       <section id="promo" className="relative scroll-mt-20 py-10 md:py-14">
-        <div className="mx-auto max-w-site px-6">
+        <div className="mx-auto max-w-site-content site-inset">
           <div className="relative overflow-hidden rounded-2xl border-2 border-brand-red bg-gradient-to-br from-brand-red/35 via-card to-card shadow-[0_0_80px_-10px_oklch(0.62_0.22_25/0.55)] ring-4 ring-brand-red/20">
             <div className="absolute inset-x-0 top-0 z-10 flex justify-center">
               <div className="animate-pulse rounded-b-xl bg-brand-red px-5 py-1.5 text-[11px] font-bold uppercase tracking-[0.3em] text-primary-foreground shadow-lg">
                 Offerta speciale Natale Olympia
               </div>
             </div>
-            <div className="grid gap-6 p-5 pt-10 md:grid-cols-[minmax(0,260px)_1fr] md:items-center md:gap-10 md:p-8 md:pt-12">
+            <div className="grid gap-6 p-5 pt-10 md:grid-cols-[minmax(0,200px)_1fr] md:items-center md:gap-6 md:p-6 md:pt-12">
               <img
                 src="/promo-natale.png"
                 alt="Locandina Natale Olympia: 9 mesi a 99 euro, valida fino al 31 dicembre 2026, senza vincoli di giorni e orari, pagabile in 3 rate con Satispay"
@@ -288,7 +288,7 @@ function Index() {
                 <div className="inline-flex items-center gap-2 rounded-full bg-brand-red px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-white" /> Valida fino al 31 dicembre 2026
                 </div>
-                <h2 className="mt-4 text-4xl md:text-6xl">
+                <h2 className="mt-4 text-4xl md:text-5xl">
                   Natale Olympia: <span className="text-brand-red font-bold">9 mesi a solo €99</span>
                 </h2>
                 <p className="mt-2 text-xs font-bold uppercase tracking-widest text-foreground md:text-sm">
@@ -297,7 +297,7 @@ function Index() {
                 <p className="mt-3 max-w-xl text-sm text-muted-foreground md:text-base">
                   La promozione di Natale: 9 mesi a 99 euro, senza vincoli di giorni e orari. In più porta una persona con te e riceverete entrambi un mese in omaggio. Chiamaci o scrivici su WhatsApp per bloccare la tua promozione.
                 </p>
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-5 flex flex-wrap gap-3">
                   <a
                     href={GYM.whatsappInfoHref}
                     target="_blank"
@@ -333,7 +333,7 @@ function Index() {
 
       {/* PALESTRA / SALA PESI */}
       <section id="palestra" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto grid max-w-site gap-8 px-6 md:grid-cols-2 md:items-center">
+        <div className="mx-auto grid max-w-site-content gap-8 site-inset md:grid-cols-2 md:items-center">
           <Reveal variant="left" className="relative">
             <img
               src={galSala1.url}
@@ -388,7 +388,7 @@ function Index() {
         </div>
 
         {/* SCHEDE GRATUITE */}
-        <div className="mx-auto mt-8 max-w-site px-6">
+        <div className="mx-auto mt-8 max-w-site-content site-inset">
           <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-card via-card to-card/40 shadow-[var(--shadow-card)]">
             <div className="absolute inset-x-0 top-0 h-1 bar-brand" />
             <div className="grid gap-0 lg:grid-cols-2">
@@ -457,11 +457,18 @@ function Index() {
 
       {/* VANTAGGI */}
       <section id="vantaggi" aria-label="I nostri vantaggi" className="relative z-10 bg-ink/40 py-10 md:py-14">
-        <div className="mx-auto max-w-site px-6 pb-6">
+        <div className="mx-auto max-w-site-content site-inset pb-6">
           <div className="text-xs uppercase tracking-[0.3em] text-brand-red">Perché Olympia</div>
           <h2 className="mt-4 text-4xl md:text-5xl">I nostri <span className="text-brand-red font-bold">punti di forza.</span></h2>
+          <div className="mt-5 flex items-center gap-4 border-l-4 border-brand-red bg-brand-red/10 px-5 py-4">
+            <Award aria-hidden="true" className="h-9 w-9 shrink-0 text-brand-red" />
+            <div>
+              <h3 className="text-3xl text-brand-red">Dal {gymHistory.openingYear}</h3>
+              <p className="mt-1 text-sm font-semibold text-foreground">{gymHistory.yearsActive} anni di attività</p>
+            </div>
+          </div>
         </div>
-        <div className="mx-auto grid max-w-site grid-cols-2 gap-3 px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-site-content grid-cols-2 gap-3 site-inset">
           {[
             { icon: Ruler, title: "750 m² di palestra", text: "Spazio ampio, arieggiato e ad altezza strada." },
             { icon: Building2, title: "Macchinari Panatta", text: "Attrezzatura professionale per ogni distretto." },
@@ -479,7 +486,7 @@ function Index() {
             </Reveal>
           ))}
         </div>
-        <div className="mx-auto mt-4 grid max-w-site gap-3 px-6 lg:grid-cols-2">
+        <div className="mx-auto mt-4 grid max-w-site-content gap-3 site-inset lg:grid-cols-2">
           {membershipTransferPolicy.transferable && membershipTransferPolicy.recipient === "anyone" && (
             <div id="cessione-abbonamento" aria-labelledby="cessione-title" className="flex flex-col items-start gap-3 border-l-4 border-brand-red bg-brand-red/15 px-5 py-4">
               <div className="flex items-start gap-3">
@@ -516,7 +523,7 @@ function Index() {
 
       {/* GALLERY */}
       <section id="gallery" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto max-w-site px-6">
+        <div className="mx-auto max-w-site-content site-inset">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
@@ -563,7 +570,7 @@ function Index() {
 
       {/* RECENSIONI */}
       <section id="recensioni" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto max-w-site px-6">
+        <div className="mx-auto max-w-site-content site-inset">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
             <Star className="h-4 w-4" /> Recensioni Google
           </div>
@@ -586,7 +593,7 @@ function Index() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {reviews.slice(0, 8).map((r, idx) => (
               <Reveal
                 as="article"
@@ -639,7 +646,7 @@ function Index() {
       </section>
 
       <section id="orari" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto grid max-w-site gap-6 px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-site-content gap-6 site-inset md:grid-cols-3">
           <div className="md:col-span-1">
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
               <Clock className="h-4 w-4" /> Orari
@@ -664,7 +671,7 @@ function Index() {
 
       {/* DOVE SIAMO */}
       <section id="dove" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto max-w-site px-6">
+        <div className="mx-auto max-w-site-content site-inset">
           <div className="grid gap-4 md:grid-cols-2 md:items-end">
             <div>
               <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
@@ -696,7 +703,7 @@ function Index() {
 
       {/* FOOTER */}
       <footer className="border-t border-border/50 py-10">
-        <div className="mx-auto flex max-w-site flex-col items-center gap-4 px-6 text-center">
+        <div className="mx-auto flex max-w-site-content flex-col items-center gap-4 site-inset text-center">
           <img
             src={logoAsset.url}
             alt="Logo Centro Fitness Olympia"

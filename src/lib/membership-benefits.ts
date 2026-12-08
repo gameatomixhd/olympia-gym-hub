@@ -3,7 +3,13 @@ export const membershipTransferPolicy = {
   recipient: "anyone",
 } as const;
 
+export const gymHistory = {
+  openingYear: 1984,
+  yearsActive: 2026 - 1984,
+} as const;
+
 export const membershipBenefits = [
+  `Aperti dal ${gymHistory.openingYear}: ${gymHistory.yearsActive} anni di attività`,
   "750 m² di palestra, ambiente luminoso e arieggiato ad altezza strada",
   "Macchinari professionali Panatta, bilancieri, rack, panche e cavi",
   "Area cardio con tapis roulant, ellittiche e cyclette",

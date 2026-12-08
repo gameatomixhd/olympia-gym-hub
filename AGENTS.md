@@ -13,5 +13,5 @@
 - Import retouched gym photos as bundled assets so they remain portable when the site is exported to other hosts.
 - Keep membership benefits and transfer-policy values in a browser-safe data module so the promotion and policy section share verifiable facts.
 - Keep share-image tags on the leaf route and serve a 1200×630 panorama rendition from public so absolute custom-domain image URLs work on exported hosts.
-- Use the shared `--container-site` width token for the homepage shell, fixed header and section content so the centered layout can be resized consistently.
+- Keep the homepage shell and fixed header on `--container-site`, and inner content on `--container-site-content` with `site-inset`, so generous side margins can be adjusted consistently without narrowing buttons.
 

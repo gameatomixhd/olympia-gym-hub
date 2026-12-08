@@ -56,8 +56,8 @@ function ReelCard({ url, index }: { url: string; index: number }) {
 export function InstagramSection() {
   return (
     <section id="instagram" className="border-t border-border/50 bg-ink/40 py-12 md:py-16">
-      <div className="mx-auto max-w-site px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-site-content site-inset">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
               <InstagramIcon className="h-4 w-4" /> @centro.fitness.olympia
