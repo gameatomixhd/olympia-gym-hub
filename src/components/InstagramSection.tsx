@@ -56,7 +56,7 @@ function ReelCard({ url, index }: { url: string; index: number }) {
 export function InstagramSection() {
   return (
     <section id="instagram" className="border-t border-border/50 bg-ink/40 py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-site px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
@@ -79,25 +79,12 @@ export function InstagramSection() {
           </a>
         </div>
 
-        {INSTAGRAM_REELS.length > 0 ? (
+        {INSTAGRAM_REELS.length > 0 && (
           <div className="-mx-6 mt-8 flex snap-x gap-3 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
             {INSTAGRAM_REELS.map((u, i) => (
               <ReelCard key={u} url={u} index={i} />
             ))}
           </div>
-        ) : (
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-8 flex flex-col items-center gap-5 rounded-2xl border border-dashed border-border p-8 text-center transition-colors hover:border-brand-red"
-          >
-            <img src="/olympia-logo.png" alt="Logo Centro Fitness Olympia" className="h-20 w-20 rounded-full" loading="lazy" />
-            <span className="font-display text-3xl tracking-wider">Guarda i nostri Reel su Instagram</span>
-            <span className="max-w-md text-muted-foreground">
-              Video degli allenamenti e della vita in sala, direttamente dal nostro profilo ufficiale.
-            </span>
-          </a>
         )}
       </div>
     </section>
