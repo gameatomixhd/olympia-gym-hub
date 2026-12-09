@@ -114,7 +114,7 @@ function Index() {
   ];
 
   const gallery = [
-    { src: galSala2.url, alt: "Vista panoramica della sala pesi", span: "md:col-span-2 md:row-span-2" },
+    { src: galSala2.url, alt: "Vista panoramica della sala pesi", span: "col-span-2 aspect-[4/3] sm:aspect-[16/7]" },
     { src: galSala1.url, alt: "Sala pesi con macchinari Panatta", span: "" },
     { src: galManubri.url, alt: "Area manubri e panche", span: "" },
     { src: galCardio.url, alt: "Zona cardio con tapis roulant Life Fitness", span: "" },
@@ -216,12 +216,12 @@ function Index() {
       </header>
 
       {/* HERO */}
-      <section id="top" className="relative flex min-h-[62vh] items-center md:min-h-[72vh] overflow-hidden bg-ink">
+      <section id="top" className="relative flex min-h-[66vh] items-center md:min-h-[76vh] overflow-hidden bg-ink">
         <img
           src={galSala2.url}
           alt="Panoramica della sala pesi del Centro Fitness Olympia"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover opacity-60 will-change-transform"
+          className="absolute inset-0 h-full w-full object-cover opacity-75 will-change-transform"
           style={{ transform: `translate3d(0, ${scrollY * 0.35}px, 0) scale(${1 + Math.min(scrollY, 600) * 0.0004})` }}
           width={1920}
           height={1280}
@@ -333,12 +333,12 @@ function Index() {
 
       {/* PALESTRA / SALA PESI */}
       <section id="palestra" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto grid max-w-site-content gap-8 site-inset md:grid-cols-2 md:items-center">
+        <div className="mx-auto grid max-w-site-media gap-8 site-inset md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center lg:gap-12">
           <Reveal variant="left" className="relative">
             <img
               src={galSala1.url}
               alt="Sala pesi 750mq con macchinari Panatta"
-              className="aspect-[4/3] max-h-[460px] w-full rounded-lg object-cover"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-[var(--shadow-card)]"
               loading="lazy"
               width={1200}
               height={1440}
@@ -388,11 +388,11 @@ function Index() {
         </div>
 
         {/* SCHEDE GRATUITE */}
-        <div className="mx-auto mt-8 max-w-6xl site-inset">
+        <div className="mx-auto mt-10 max-w-site-media site-inset">
           <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-card via-card to-card/40 shadow-[var(--shadow-card)]">
             <div className="absolute inset-x-0 top-0 h-1 bar-brand" />
-            <div className="grid gap-0 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
-              <div className="relative min-h-[200px] overflow-hidden md:min-h-full">
+            <div className="grid gap-0 md:grid-cols-2">
+              <div className="relative min-h-[280px] overflow-hidden sm:min-h-[320px] md:min-h-full">
                 <img
                   src={schedeImg}
                   alt="Istruttore che mostra una scheda di allenamento personalizzata al cliente"
@@ -523,7 +523,7 @@ function Index() {
 
       {/* GALLERY */}
       <section id="gallery" className="border-t border-border/50 py-12 md:py-16">
-        <div className="mx-auto max-w-site-content site-inset">
+        <div className="mx-auto max-w-site-media site-inset">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
@@ -540,11 +540,11 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:auto-rows-[190px]">
+          <div className="mt-8 grid grid-cols-2 gap-4 md:gap-5">
             {gallery.map((g, i) => (
               <div
                 key={g.src}
-                className={`group relative aspect-[4/3] overflow-hidden rounded-lg border border-border/60 opacity-0 animate-fade-in md:aspect-auto ${g.span}`}
+                className={`group relative overflow-hidden rounded-lg border border-border/60 shadow-[var(--shadow-card)] animate-fade-in ${g.span || "col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-[16/10]"}`}
                 style={{ animationDelay: `${i * 90}ms`, animationFillMode: "forwards" }}
               >
                 <img
