@@ -1,4 +1,5 @@
 # Attività
+- [x] Aggiungere e verificare l'assistente WhatsApp con messaggi pronti su computer e telefono.
 - [x] Ingrandire le foto della palestra e le sezioni fotografiche mantenendo i margini e verificare computer e telefono.
 - [x] Estendere la prima foto e i divisori a tutta larghezza mantenendo i margini dei contenuti.
 - [x] Rendere le schede di allenamento più larghe e meno alte e mostrare sei recensioni su due file da tre.

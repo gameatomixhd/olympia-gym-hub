@@ -17,6 +17,7 @@ import { useState } from "react";
 import { Reveal, useParallax } from "@/components/Reveal";
 import { InstagramSection, InstagramIcon, INSTAGRAM_URL } from "@/components/InstagramSection";
 import { PromoBenefits } from "@/components/PromoBenefits";
+import { WhatsAppAssistant } from "@/components/WhatsAppAssistant";
 import { Button } from "@/components/ui/button";
 import { gymHistory, membershipTransferPolicy } from "@/lib/membership-benefits";
 
@@ -734,15 +735,7 @@ function Index() {
         </div>
       </footer>
 
-      <a
-        href={GYM.whatsappInfoHref}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Scrivici su WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-brand-white shadow-[var(--shadow-card)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </a>
+      <WhatsAppAssistant whatsappHref={GYM.whatsappHref} icon={<WhatsAppIcon className="h-7 w-7" />} />
     </div>
   );
 }
