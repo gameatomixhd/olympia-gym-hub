@@ -18,6 +18,7 @@ import { Reveal, useParallax } from "@/components/Reveal";
 import { InstagramSection, InstagramIcon, INSTAGRAM_URL } from "@/components/InstagramSection";
 import { PromoBenefits } from "@/components/PromoBenefits";
 import { WhatsAppAssistant } from "@/components/WhatsAppAssistant";
+import { CallbackRequestForm } from "@/components/CallbackRequestForm";
 import { Button } from "@/components/ui/button";
 import { gymHistory, membershipTransferPolicy } from "@/lib/membership-benefits";
 
@@ -717,6 +718,24 @@ function Index() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* MODULO CONTATTI */}
+      <section id="richiamaci" className="border-t border-border/50 py-12 md:py-16">
+        <div className="mx-auto max-w-site-content site-inset">
+          <div className="mx-auto max-w-2xl">
+            <div className="mb-6 text-center">
+              <div className="flex items-center justify-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-red">
+                <Phone className="h-4 w-4" /> Ti ricontattiamo noi
+              </div>
+              <h2 className="mt-4 text-4xl md:text-5xl">Vuoi essere ricontattato?</h2>
+              <p className="mt-3 text-muted-foreground">
+                Lascia i tuoi dati per ricevere informazioni sulla palestra e sugli abbonamenti.
+              </p>
+            </div>
+            <CallbackRequestForm />
           </div>
         </div>
       </section>

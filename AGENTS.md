@@ -15,4 +15,5 @@
 - Keep share-image tags on the leaf route and serve a 1200×630 panorama rendition from public so absolute custom-domain image URLs work on exported hosts.
 - Keep the homepage shell and fixed header on `--container-site`, and inner content on `--container-site-content` with `site-inset`, so generous side margins can be adjusted consistently without narrowing buttons.
 - Use `--container-site-media` for gym photo sections only, so larger images preserve the narrower text sections and generous outer margins.
+- Store callback requests in Lovable Cloud through a validated server function; anonymous visitors must never read, update or delete them.
 
