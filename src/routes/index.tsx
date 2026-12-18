@@ -581,20 +581,40 @@ function Index() {
               <br />
               <span className="text-brand-red font-bold">nostri atleti.</span>
             </h2>
-            <div className="flex items-center gap-4">
-              <div className="flex">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-6 w-6 fill-brand-red text-brand-red" />
-                ))}
+            <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/50 px-5 py-4">
+              <div
+                className="relative flex"
+                role="img"
+                aria-label="Valutazione Google: 4,6 su 5, basata su 111 recensioni"
+              >
+                <div className="flex" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="h-6 w-6 fill-muted-foreground/20 text-muted-foreground/20" />
+                  ))}
+                </div>
+                <div className="absolute inset-0 overflow-hidden" style={{ width: "92%" }} aria-hidden="true">
+                  <div className="flex">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} className="h-6 w-6 shrink-0 fill-brand-red text-brand-red" />
+                    ))}
+                  </div>
+                </div>
               </div>
               <div>
-                <div className="font-display text-3xl leading-none">5,0</div>
-                <div className="text-xs uppercase tracking-widest text-muted-foreground">su Google</div>
+                <div className="font-display text-3xl leading-none">
+                  4,6 <span className="text-xl text-muted-foreground">(111)</span>
+                </div>
+                <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">recensioni Google</div>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mt-8 flex items-center gap-3 border-l-2 border-brand-red pl-4">
+            <Star className="h-5 w-5 shrink-0 fill-brand-red text-brand-red" aria-hidden="true" />
+            <p className="font-display text-xl uppercase tracking-wider">In primo piano: recensioni a 5 stelle</p>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {reviews.slice(0, 6).map((r, idx) => (
               <Reveal
                 as="article"
