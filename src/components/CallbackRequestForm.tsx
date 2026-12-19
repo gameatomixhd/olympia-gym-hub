@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { callbackRequestSchema, type CallbackRequestInput } from "@/lib/callback-request";
+import { callbackRequestSchema, saveCallbackWithFallback, type CallbackRequestInput } from "@/lib/callback-request";
 import { submitCallbackRequest } from "@/lib/callback-requests.functions";
 
 export function CallbackRequestForm() {
@@ -25,7 +25,15 @@ export function CallbackRequestForm() {
     defaultValues: { name: "", phone: "", email: "", consent: false, trap: "" },
   });
   const mutation = useMutation({
-    mutationFn: submitRequest,
+    mutationFn: ({ data }: { data: CallbackRequestInput }) => saveCallbackWithFallback(
+      data,
+      (request) => submitRequest({ data: request }),
+      async (request) => {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { error } = await supabase.from("callback_requests").insert(request);
+        return error;
+      },
+    ),
     onSuccess: (result) => {
       setSubmitted(result.ok);
       if (result.ok) reset();

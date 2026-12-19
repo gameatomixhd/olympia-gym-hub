@@ -6,7 +6,7 @@ export const submitCallbackRequest = createServerFn({ method: "POST" })
   .inputValidator((data) => callbackRequestSchema.parse(data))
   .handler(async ({ data }) => {
     const { name, phone, email, trap } = data;
-    const id = crypto.randomUUID();
+    const id = data.requestId ?? crypto.randomUUID();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("callback_requests").insert({
       id,
@@ -16,6 +16,7 @@ export const submitCallbackRequest = createServerFn({ method: "POST" })
     });
 
     if (error) {
+      if (error.code === "23505") return { ok: true as const };
       return {
         ok: false as const,
         message: "Non siamo riusciti a registrare la richiesta. Riprova oppure contattaci su WhatsApp.",

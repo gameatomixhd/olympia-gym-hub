@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const callbackRequestSchema = z.object({
+  requestId: z.string().uuid().optional(),
   name: z
     .string()
     .trim()
@@ -25,3 +26,25 @@ export const callbackRequestSchema = z.object({
 });
 
 export type CallbackRequestInput = z.infer<typeof callbackRequestSchema>;
+
+export type CallbackResult = { ok: true } | { ok: false; message: string };
+
+// Static exports cannot execute same-origin server functions. Keep the same
+// request ID on the direct insert so an interrupted RPC cannot create duplicates.
+export async function saveCallbackWithFallback(
+  input: CallbackRequestInput,
+  submit: (data: CallbackRequestInput) => Promise<CallbackResult>,
+  insert: (data: { id: string; name: string; phone: string; email: string }) => Promise<{ code?: string } | null>,
+): Promise<CallbackResult> {
+  const data = callbackRequestSchema.parse(input);
+  const requestId = data.requestId ?? crypto.randomUUID();
+  try {
+    return await submit({ ...data, requestId });
+  } catch {
+    const error = await insert({ id: requestId, name: data.name, phone: data.phone, email: data.email });
+    if (error && error.code !== "23505") {
+      return { ok: false, message: "Non siamo riusciti a registrare la richiesta. Riprova oppure contattaci su WhatsApp." };
+    }
+    return { ok: true };
+  }
+}
