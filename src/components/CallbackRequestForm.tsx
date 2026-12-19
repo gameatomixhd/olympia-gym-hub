@@ -37,6 +37,15 @@ export function CallbackRequestForm() {
     mutation.mutate({ data });
   });
 
+  if (submitted) {
+    return (
+      <div role="status" className="flex items-start gap-3 rounded-2xl border border-brand-red/40 bg-brand-red/10 p-6 text-sm">
+        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
+        <p><strong>Richiesta inviata.</strong> Grazie, ti ricontatteremo utilizzando i dati che hai lasciato.</p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border/60 bg-card/50 p-5 md:p-6">
       <div className="grid gap-5">

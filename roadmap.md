@@ -1,7 +1,7 @@
 # Attività
-- [ ] Aggiungere sotto la mappa un modulo con nome, cellulare ed email.
-- [ ] Salvare ogni richiesta in Lovable Cloud e avvisare il proprietario via email.
-- [ ] Verificare un invio reale, la lettura riservata e la visualizzazione su computer e telefono.
+- [x] Aggiungere sotto la mappa un modulo con nome, cellulare ed email.
+- [x] Salvare ogni richiesta in Lovable Cloud e avvisare il proprietario via email.
+- [x] Verificare un invio reale, la lettura riservata e la visualizzazione su computer e telefono.
 - [x] Aggiungere e verificare l'assistente WhatsApp con messaggi pronti su computer e telefono.
 - [x] Ingrandire le foto della palestra e le sezioni fotografiche mantenendo i margini e verificare computer e telefono.
 - [x] Estendere la prima foto e i divisori a tutta larghezza mantenendo i margini dei contenuti.
