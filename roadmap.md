@@ -1,5 +1,5 @@
 # Attività
-- [ ] Correggere e verificare l'invio del modulo anche quando Netlify non esegue il servizio del sito.
+- [x] Correggere e verificare l'invio del modulo anche quando Netlify non esegue il servizio del sito.
 - [ ] Inviare le notifiche a centrofitnessolympia96100@gmail.com (attende configurazione del dominio email).
 - [x] Aggiungere sotto la mappa un modulo con nome, cellulare ed email.
 - [x] Salvare ogni richiesta in Lovable Cloud e avvisare il proprietario via email.

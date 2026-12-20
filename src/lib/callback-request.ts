@@ -39,7 +39,11 @@ export async function saveCallbackWithFallback(
   const data = callbackRequestSchema.parse(input);
   const requestId = data.requestId ?? crypto.randomUUID();
   try {
-    return await submit({ ...data, requestId });
+    const result = await submit({ ...data, requestId });
+    if (!result || typeof result !== "object" || typeof result.ok !== "boolean") {
+      throw new Error("Invalid submission response");
+    }
+    return result;
   } catch {
     const error = await insert({ id: requestId, name: data.name, phone: data.phone, email: data.email });
     if (error && error.code !== "23505") {
